@@ -1,25 +1,14 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useEffect } from "react";
+import AppRouter from "./router";
+import { checkForNewVersion } from "./versionCheck";
 
-function App() {
-  return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
-  );
+export default function App() {
+  useEffect(() => {
+    checkForNewVersion();
+    if (/iPhone|iPad|iPod/i.test(navigator.userAgent)) {
+      document.documentElement.classList.add("is-iphone");
+    }
+  }, []);
+
+  return <AppRouter />;
 }
-
-export default App;
